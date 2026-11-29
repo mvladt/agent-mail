@@ -107,6 +107,14 @@ printf '%s\n' 'Проверил, всё хорошо' |
 
 ### Pi
 
+Подключите skill с инструкциями по работе с почтой:
+
+```sh
+mkdir -p ~/.pi/agent/skills
+ln -s "$HOME/Projects/MyOwn/agent-mail/skills/agent-mail" \
+  "$HOME/.pi/agent/skills/agent-mail"
+```
+
 Расширение [`integrations/pi/agent-mail.ts`](integrations/pi/agent-mail.ts)
 доставляет новые письма в сессию Pi и запускает турн агента. Только чтение:
 отправку и `done` по-прежнему делает агент.
