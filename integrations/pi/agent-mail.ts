@@ -75,7 +75,7 @@ export default function (pi: ExtensionAPI) {
 
     const name = process.env.AGENT_NAME;
     if (!isValidName(name)) {
-      if (ctx.hasUI) ctx.ui.notify("agent-mail: не задан AGENT_NAME — мониторинг выключен", "warning");
+      if (ctx.hasUI) ctx.ui.notify("не задан AGENT_NAME — мониторинг agent-mail выключен", "warning");
       return;
     }
 
