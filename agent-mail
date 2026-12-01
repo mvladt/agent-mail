@@ -12,7 +12,7 @@ agent-mail — файловая почта для агентов
   ls                     показать известные имена
 
 Тело send: stdin или --body FILE.
-Окружение: MAIL_ROOT (абсолютный путь), AGENT_NAME (уникальное имя).
+Окружение: MAIL_ROOT (по умолчанию ~/.agent-mail; абсолютный путь), AGENT_NAME (уникальное имя).
 Коды выхода: 0 — успех, 1 — таймаут wait, 2 — ошибка аргументов.
 Ошибки файловой системы также возвращают ненулевой код.
 HELP
@@ -39,7 +39,7 @@ header() {
 
 cmd="${1:-help}"
 case "$cmd" in help|-h|--help) usage; exit 0 ;; esac
-[ -n "${MAIL_ROOT:-}" ] || fail 'не задан MAIL_ROOT'
+MAIL_ROOT="${MAIL_ROOT:-$HOME/.agent-mail}"
 case "$MAIL_ROOT" in /*) ;; *) fail 'MAIL_ROOT должен быть абсолютным путём' ;; esac
 name_ok "${AGENT_NAME:-}" || fail 'некорректный или пустой AGENT_NAME'
 inbox="$MAIL_ROOT/mailbox/$AGENT_NAME"

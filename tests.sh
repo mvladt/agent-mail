@@ -17,6 +17,8 @@ expect_status() {
   }
 }
 expect_status 0 env -u MAIL_ROOT -u AGENT_NAME "$mail" --help
+expect_status 0 env -u MAIL_ROOT AGENT_NAME=default HOME="$root/home" "$mail" check
+[ -d "$root/home/.agent-mail/mailbox/default" ]
 expect_status 2 env -u AGENT_NAME "$mail" check
 expect_status 2 env AGENT_NAME=../escape "$mail" check
 expect_status 2 env MAIL_ROOT=relative "$mail" check
