@@ -74,6 +74,10 @@ export default function (pi: ExtensionAPI) {
     shuttingDown = false;
 
     const name = process.env.AGENT_NAME;
+    if (ctx.hasUI) {
+      ctx.ui.setTitle(isValidName(name) ? name : "pi");
+    }
+
     if (!isValidName(name)) {
       if (ctx.hasUI) ctx.ui.notify("не задан AGENT_NAME — мониторинг agent-mail выключен", "warning");
       return;
