@@ -75,7 +75,15 @@ export default function (pi: ExtensionAPI) {
 
     const name = process.env.AGENT_NAME;
     if (ctx.hasUI) {
-      ctx.ui.setTitle(isValidName(name) ? name : "pi");
+      // Pi сам ставит title после session_start (rebindCurrentSession → updateTerminalTitle),
+      // поэтому откладываем, чтобы наш title пришёл позже.
+      const title = isValidName(name) ? name : "pi";
+      setTimeout(() => ctx.ui.setTitle(title), 0);
+    }
+
+    // Имя сессии (попадает в title, футер и /resume). Не затираем уже заданное через /name.
+    if (isValidName(name) && !pi.getSessionName()) {
+      pi.setSessionName(name);
     }
 
     if (!isValidName(name)) {
